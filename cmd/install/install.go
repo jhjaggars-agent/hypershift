@@ -248,7 +248,7 @@ func (o *Options) Validate() error {
 	}
 
 	// Validate scale-from-zero credentials
-	supportedProviders := set.New("aws")
+	supportedProviders := set.New("aws", "azure")
 	if len(o.ScaleFromZeroCreds) != 0 || len(o.ScaleFromZeroCredentialsSecret) != 0 {
 		// Check mutual exclusivity - only one of file or secret should be provided
 		if len(o.ScaleFromZeroCreds) != 0 && len(o.ScaleFromZeroCredentialsSecret) != 0 {
